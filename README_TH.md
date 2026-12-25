@@ -13,7 +13,7 @@
 
 ---
 
-## Screenshots
+## ภาพหน้าจอตัวอย่าง
 
 <img width="2880" height="1704" alt="ark th1" src="https://github.com/user-attachments/assets/4eaa7488-1fe2-4abd-929a-59e4bcbcf8f5" />
 
