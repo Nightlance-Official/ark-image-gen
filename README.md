@@ -13,7 +13,15 @@
 
 ---
 
-<!-- When screenshots are ready, add a "## Screenshots" heading here and drag-and-drop your PNG images directly into GitHub's editor -->
+## Screenshots
+
+<img width="2880" height="1704" alt="ark en1" src="https://github.com/user-attachments/assets/85b6be2b-df99-41d6-a550-91ac4569bd87" />
+
+<img width="2880" height="1704" alt="ark en2" src="https://github.com/user-attachments/assets/700e9a5a-d2e6-41ec-b817-d3745f6d6530" />
+
+<img width="2880" height="1704" alt="ark en3" src="https://github.com/user-attachments/assets/fb04542e-f10c-43e3-b81d-6d920989aee8" />
+
+---
 
 ## Why Ark Image Gen?
 
@@ -48,6 +56,20 @@ Ark Image Gen works standalone and also includes a companion plugin bridge (bund
 - Inspect local model/upscaler/face-swap readiness and room image attachments.
 - Trigger free local image generation, refinement, `2x`/`4x` upscaling, and ONNX face swapping directly from chat rooms with inline image previews.
 - Optional Cloud/Custom Server generation tool (**disabled by default**, requires explicit per-run confirmation, and caps output at max 2 images per call to prevent accidental credit spend).
+
+---
+
+## Local Engine & Model Setup (Important — Not Bundled in Installer)
+
+To keep the installer lightweight (~120 MB), easy to update, and able to reuse your existing model folders (such as `ComfyUI\models\`) without duplicate multi-GB downloads, **AI models and external CLI engines are not bundled inside the installer**:
+
+- **Cloud API / Custom Server Mode:** Ready immediately after installation—just enter your API Key or endpoint URL in **Settings**.
+- **Free Local Mode (`Vulkan` · `$0.00`) — 2 Quick Steps:**
+  1. **Download the Rendering Engine (`stable-diffusion.cpp`):** Grab the latest official release from [leejet/stable-diffusion.cpp Releases](https://github.com/leejet/stable-diffusion.cpp/releases). We recommend **`win-vulkan-x64`** (works out-of-the-box on NVIDIA, AMD, Intel Arc, and iGPUs with zero CUDA setup; advanced NVIDIA RTX users may optionally choose `win-cuda12-x64` + `cudart` DLLs). Extract the zip and point **Settings -> Local (Vulkan)** to `sd-cli.exe` *(place `sd-server.exe` in the same folder to accelerate `2x2` Tiled Refine automatically)*.
+  2. **Point to Your AI Models:** Download models from Hugging Face / Civitai or point directly to your existing ComfyUI folders:
+     - **Single-File Models (`SDXL` / `Pony` / `Illustrious` / `SD 1.5`):** Place a single `.safetensors` or `.gguf` checkpoint in your Models folder.
+     - **Multi-Component Models (`Z-Image` / `Anima` / `FLUX` / `Qwen-Image`):** Select your Diffusion model + `VAE` + Text Encoder (`LLM` / `CLIP` / `T5`) in Settings.
+  - **Optional Local Add-Ons (Download only if needed):** `ESRGAN` upscaler weights (`.pth`), `ONNX` face detection/swap/restoration models (`det_10g.onnx`, `w600k_r50.onnx`, `hyperswap_1a_256.onnx` / `inswapper_128.onnx`, optional `xseg` / `GPEN`), and [Ollama](https://ollama.com/) for free local Chat-Edit prompt assistance.
 
 ---
 
